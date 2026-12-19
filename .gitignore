@@ -1,0 +1,5 @@
+# Exclude dev and documentation files from release ZIPs
+.gitattributes export-ignore
+.gitignore export-ignore
+.github/ export-ignore
+assets/ export-ignore
