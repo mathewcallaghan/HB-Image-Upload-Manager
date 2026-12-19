@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -18,7 +20,7 @@ jobs:
           cd build && zip -r ../wp-image-upload-manager-${{ github.ref_name }}.zip wp-image-upload-manager/
 
       - name: Attach ZIP to Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: wp-image-upload-manager-${{ github.ref_name }}.zip
         env:
