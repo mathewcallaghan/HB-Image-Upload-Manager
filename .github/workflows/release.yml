@@ -1,0 +1,25 @@
+name: Generate Plugin Release ZIP
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create WordPress Zip Structure
+        run: |
+          mkdir -p build/wp-image-upload-manager
+          rsync -rc --exclude='build' --exclude='.git*' --exclude='.github' . build/wp-image-upload-manager/
+          cd build && zip -r ../wp-image-upload-manager-${{ github.ref_name }}.zip wp-image-upload-manager/
+
+      - name: Attach ZIP to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: wp-image-upload-manager-${{ github.ref_name }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
