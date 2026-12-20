@@ -14,8 +14,9 @@ Cap raw uploaded images on the server before sub-size generation and configure W
 == Description ==
 
 HB Image Upload Manager prevents multi-megapixel camera uploads from bloating server disk storage while remaining 100% compatible with WordPress Core media metadata and `wp_get_original_image_path()`.
+Developed and maintained by [human built](https://humanbuilt.com).
 
-* **Max Original Image Size**: Downscales oversized uploaded images in place during `wp_handle_upload` before WordPress generates sub-sizes, while safely bypassing small images and animated GIF, WebP, and AVIF files.
+* **Max Original Image Size**: Down scales oversized uploaded images in place during `wp_handle_upload` before WordPress generates sub-sizes, while safely bypassing small images and animated GIF, WebP, and AVIF files.
 * **Web Display Limit**: Exposes native controls for WordPress Core's `big_image_size_threshold` filter (`3840px`, `2560px`, `1920px`, Disabled, or Custom px).
 * **Multisite Compatible**: Settings appear per site under **Settings > Media** and clean up automatically across all subsites on plugin deletion.
 
