@@ -1,4 +1,4 @@
-=== Image Upload Manager ===
+=== HB Image Upload Manager ===
 Contributors: 342-1
 Donate link: https://github.com/sponsors/mathewcallaghan
 Tags: images, media, upload, resize, optimisation
@@ -13,15 +13,15 @@ Cap raw uploaded images on the server before sub-size generation and configure W
 
 == Description ==
 
-Image Upload Manager prevents multi-megapixel camera uploads from bloating server disk storage while remaining 100% compatible with WordPress Core media metadata and `wp_get_original_image_path()`.
+HB Image Upload Manager prevents multi-megapixel camera uploads from bloating server disk storage while remaining 100% compatible with WordPress Core media metadata and `wp_get_original_image_path()`.
 
-* **Server Master Cap**: Downscales oversized uploaded images in place during `wp_handle_upload` before WordPress generates sub-sizes, while safely bypassing small images and animated GIF, WebP, and AVIF files.
-* **Frontend Scaled Threshold**: Exposes native controls for WordPress Core's `big_image_size_threshold` filter (`3840px`, `2560px`, `1920px`, Disabled, or Custom px).
+* **Max Original Image Size**: Downscales oversized uploaded images in place during `wp_handle_upload` before WordPress generates sub-sizes, while safely bypassing small images and animated GIF, WebP, and AVIF files.
+* **Web Display Limit**: Exposes native controls for WordPress Core's `big_image_size_threshold` filter (`3840px`, `2560px`, `1920px`, Disabled, or Custom px).
 * **Multisite Compatible**: Settings appear per site under **Settings > Media** and clean up automatically across all subsites on plugin deletion.
 
 == Installation ==
 
-1. Upload the `image-upload-manager` directory to `/wp-content/plugins/`.
+1. Upload the `hb-image-upload-manager` directory to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. Configure your upload limits under **Settings > Media**.
 
@@ -36,7 +36,7 @@ Settings are registered per site under **Settings > Media**, allowing each site 
 No. Animated GIF, WebP, and AVIF uploads are detected via lightweight header inspection and left untouched.
 
 == Screenshots ==
-1. The Image Upload Manager settings panel under Settings > Media showing preset options and custom pixel controls.
+1. The HB Image Upload Manager settings panel under Settings > Media showing preset options and custom pixel controls.
 
 == Changelog ==
 
@@ -45,4 +45,4 @@ No. Animated GIF, WebP, and AVIF uploads are detected via lightweight header ins
 
 == Upgrade Notice ==
 = 1.0.0 = 
-Initial release of Image Upload Manager.
+Initial release of HB Image Upload Manager.

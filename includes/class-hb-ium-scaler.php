@@ -1,10 +1,10 @@
 <?php
 /**
- * Image scaling and threshold engine for WP Image Upload Manager.
+ * Image scaling and threshold engine for HB Image Upload Manager.
  *
  * Caps oversized master uploads on disk and filters big_image_size_threshold.
  *
- * @package WP_Image_Upload_Manager
+ * @package HB_Image_Upload_Manager
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,19 +14,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Handles upload downscaling and Core scaling threshold integration.
  */
-class WP_IUM_Scaler {
+class HB_IUM_Scaler {
 
 	/**
 	 * Singleton instance.
 	 *
-	 * @var WP_IUM_Scaler|null
+	 * @var HB_IUM_Scaler|null
 	 */
 	private static $instance = null;
 
 	/**
 	 * Returns the singleton instance.
 	 *
-	 * @return WP_IUM_Scaler
+	 * @return HB_IUM_Scaler
 	 */
 	public static function get_instance() {
 		if ( null === self::$instance ) {
@@ -69,14 +69,14 @@ class WP_IUM_Scaler {
 	 * @return int|false Maximum pixel dimension for -scaled images, or false if disabled.
 	 */
 	public function filter_big_image_size_threshold() {
-		$mode = (string) get_option( 'wp_ium_threshold_size', '2560' );
+		$mode = (string) get_option( 'hb_ium_threshold_size', '2560' );
 
 		if ( 'false' === $mode ) {
 			return false;
 		}
 
 		if ( 'custom' === $mode ) {
-			$custom = absint( get_option( 'wp_ium_threshold_custom_px', 2560 ) );
+			$custom = absint( get_option( 'hb_ium_threshold_custom_px', 2560 ) );
 			return $custom > 0 ? max( 100, $custom ) : 2560;
 		}
 
@@ -93,14 +93,14 @@ class WP_IUM_Scaler {
 	 * @return int
 	 */
 	private function get_master_cap_px() {
-		$mode = (string) get_option( 'wp_ium_master_size', '0' );
+		$mode = (string) get_option( 'hb_ium_master_size', '0' );
 
 		if ( '0' === $mode ) {
 			return 0;
 		}
 
 		if ( 'custom' === $mode ) {
-			$custom = absint( get_option( 'wp_ium_master_custom_px', 3840 ) );
+			$custom = absint( get_option( 'hb_ium_master_custom_px', 3840 ) );
 			return $custom > 0 ? max( 100, $custom ) : 3840;
 		}
 
@@ -165,6 +165,10 @@ class WP_IUM_Scaler {
 			return $upload;
 		}
 
+		clearstatcache( true, $file );
+		$orig_size = filesize( $file );
+		$orig_size = ( false !== $orig_size && $orig_size > 0 ) ? $orig_size : 0;
+
 		wp_raise_memory_limit( 'image' );
 
 		if ( ! function_exists( 'wp_read_image_metadata' ) ) {
@@ -202,7 +206,7 @@ class WP_IUM_Scaler {
 			}
 
 			$dir      = dirname( $file );
-			$tmp_name = wp_unique_filename( $dir, 'wp-ium-tmp-' . strtolower( wp_basename( $file ) ) );
+			$tmp_name = wp_unique_filename( $dir, 'hb-ium-tmp-' . strtolower( wp_basename( $file ) ) );
 			$tmp_path = trailingslashit( $dir ) . $tmp_name;
 
 			add_filter( 'image_editor_output_format', '__return_empty_array', PHP_INT_MAX );
@@ -233,6 +237,49 @@ class WP_IUM_Scaler {
 				wp_delete_file( $tmp_path );
 			}
 			return $upload;
+		}
+
+		// If forcing >= 90 quality bloated a lossy upload, retry once at Core's format default.
+		$lossy_mimes = array( 'image/jpeg', 'image/webp', 'image/avif' );
+		if ( $orig_size > 0 && $saved_size >= $orig_size && in_array( $upload['type'], $lossy_mimes, true ) ) {
+			if ( ! is_wp_error( $editor->set_quality() ) ) {
+				$fallback_tmp_name = wp_unique_filename( $dir, 'hb-ium-tmp-q-' . strtolower( wp_basename( $file ) ) );
+				$fallback_tmp_path = trailingslashit( $dir ) . $fallback_tmp_name;
+
+				add_filter( 'image_editor_output_format', '__return_empty_array', PHP_INT_MAX );
+				try {
+					$fallback_saved = $editor->save( $fallback_tmp_path, $upload['type'] );
+				} finally {
+					remove_filter( 'image_editor_output_format', '__return_empty_array', PHP_INT_MAX );
+				}
+
+				$fallback_path = ( ! is_wp_error( $fallback_saved ) && ! empty( $fallback_saved['path'] ) )
+					? $fallback_saved['path']
+					: '';
+				$fallback_size = false;
+
+				if ( '' !== $fallback_path && file_exists( $fallback_path ) ) {
+					clearstatcache( true, $fallback_path );
+					$fallback_size = filesize( $fallback_path );
+				}
+
+				if ( false !== $fallback_size && $fallback_size > 0 && $fallback_size < $saved_size ) {
+					wp_delete_file( $saved_path );
+					if ( $saved_path !== $tmp_path && file_exists( $tmp_path ) ) {
+						wp_delete_file( $tmp_path );
+					}
+
+					$saved_path = $fallback_path;
+					$tmp_path   = $fallback_tmp_path;
+				} else {
+					if ( '' !== $fallback_path && file_exists( $fallback_path ) ) {
+						wp_delete_file( $fallback_path );
+					}
+					if ( $fallback_path !== $fallback_tmp_path && file_exists( $fallback_tmp_path ) ) {
+						wp_delete_file( $fallback_tmp_path );
+					}
+				}
+			}
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic in-place replacement of the uploaded master file in the same directory.

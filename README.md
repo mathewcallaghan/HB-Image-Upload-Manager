@@ -1,4 +1,4 @@
-# WP Image Upload Manager
+# HB Image Upload Manager
 
 > **Downscale oversized photo uploads on your server to save disk space, with simple size controls built right into Settings > Media.**
 
@@ -8,7 +8,7 @@
 
 Modern smartphone and camera photos are routinely 12 MB to 25 MB each, with resolutions reaching 7000×5000 pixels or higher. When uploaded directly to WordPress, these massive original files stay on your web server forever—rapidly consuming disk space and inflating backup sizes.
 
-**WP Image Upload Manager** fixes this at the source. It automatically downscales raw camera uploads in place on your server during upload, while preserving image quality, EXIF metadata, and full compatibility with WordPress sub-sizes.
+**HB Image Upload Manager** fixes this at the source. It automatically downscales raw camera uploads in place on your server during upload, while preserving image quality, EXIF metadata, and full compatibility with WordPress sub-sizes.
 
 ---
 
@@ -57,7 +57,7 @@ Controls the threshold at which WordPress automatically creates a scaled copy (`
 ## Installation
 
 ### Manual Installation via GitHub Release
-1. Download the latest `wp-image-upload-manager.zip` from the Releases page.
+1. Download the latest `hb-image-upload-manager.zip` from the Releases page.
 2. Log into your WordPress Admin Dashboard.
 3. Go to **Plugins > Add New > Upload Plugin**.
 4. Select the downloaded ZIP file and click **Install Now**.
