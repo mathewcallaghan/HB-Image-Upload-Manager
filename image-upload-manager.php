@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       WP Image Upload Manager
+ * Plugin Name:       Image Upload Manager
  * Description:       Automatically resizes high-resolution photo uploads on your server to save disk space, with easy controls in Settings &gt; Media to manage original photo sizes and web display limits.
  * Version:           1.0.0
  * Requires at least: 5.8
@@ -8,7 +8,7 @@
  * Author:            Mathew Callaghan
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-image-upload-manager
+ * Text Domain:       image-upload-manager
  *
  * @package WP_Image_Upload_Manager
  */
@@ -51,7 +51,7 @@ function wp_ium_plugin_action_links( $links ) {
 	$settings_link = sprintf(
 		'<a href="%1$s">%2$s</a>',
 		esc_url( admin_url( 'options-media.php' ) ),
-		esc_html__( 'Settings', 'wp-image-upload-manager' )
+		esc_html__( 'Settings', 'image-upload-manager' )
 	);
 
 	array_unshift( $links, $settings_link );

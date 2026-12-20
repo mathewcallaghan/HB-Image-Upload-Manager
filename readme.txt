@@ -1,5 +1,6 @@
-=== WP Image Upload Manager ===
-Contributors: mathewcallaghan
+=== Image Upload Manager ===
+Contributors: 342-1
+Donate link: https://github.com/sponsors/mathewcallaghan
 Tags: images, media, upload, resize, optimisation
 Requires at least: 5.8
 Tested up to: 7.2
@@ -12,7 +13,7 @@ Cap raw uploaded images on the server before sub-size generation and configure W
 
 == Description ==
 
-WP Image Upload Manager prevents multi-megapixel camera uploads from bloating server disk storage while remaining 100% compatible with WordPress Core media metadata and `wp_get_original_image_path()`.
+Image Upload Manager prevents multi-megapixel camera uploads from bloating server disk storage while remaining 100% compatible with WordPress Core media metadata and `wp_get_original_image_path()`.
 
 * **Server Master Cap**: Downscales oversized uploaded images in place during `wp_handle_upload` before WordPress generates sub-sizes, while safely bypassing small images and animated GIF, WebP, and AVIF files.
 * **Frontend Scaled Threshold**: Exposes native controls for WordPress Core's `big_image_size_threshold` filter (`3840px`, `2560px`, `1920px`, Disabled, or Custom px).
@@ -20,7 +21,7 @@ WP Image Upload Manager prevents multi-megapixel camera uploads from bloating se
 
 == Installation ==
 
-1. Upload the `wp-image-upload-manager` directory to `/wp-content/plugins/`.
+1. Upload the `image-upload-manager` directory to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. Configure your upload limits under **Settings > Media**.
 
@@ -41,3 +42,7 @@ No. Animated GIF, WebP, and AVIF uploads are detected via lightweight header ins
 
 = 1.0.0 =
 * Initial release.
+
+== Upgrade Notice ==
+= 1.0.0 = 
+Initial release of Image Upload Manager.

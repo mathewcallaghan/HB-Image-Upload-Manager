@@ -96,14 +96,14 @@ class WP_IUM_Admin {
 
 		add_settings_section(
 			'wp_ium_settings_section',
-			__( 'Large Image Uploads', 'wp-image-upload-manager' ),
+			__( 'Large Image Uploads', 'image-upload-manager' ),
 			array( $this, 'render_section_description' ),
 			'media'
 		);
 
 		add_settings_field(
 			'wp_ium_master_size',
-			__( 'Max Original Image Size', 'wp-image-upload-manager' ),
+			__( 'Max Original Image Size', 'image-upload-manager' ),
 			array( $this, 'render_master_size_field' ),
 			'media',
 			'wp_ium_settings_section',
@@ -114,7 +114,7 @@ class WP_IUM_Admin {
 
 		add_settings_field(
 			'wp_ium_threshold_size',
-			__( 'Web Display Limit', 'wp-image-upload-manager' ),
+			__( 'Web Display Limit', 'image-upload-manager' ),
 			array( $this, 'render_threshold_size_field' ),
 			'media',
 			'wp_ium_settings_section',
@@ -193,7 +193,7 @@ class WP_IUM_Admin {
 	public function render_section_description() {
 		printf(
 			'<p>%s</p>',
-			esc_html__( 'Set the maximum original image dimensions stored on your server and the display size limit for web pages.', 'wp-image-upload-manager' )
+			esc_html__( 'Set the maximum original image dimensions stored on your server and the display size limit for web pages.', 'image-upload-manager' )
 		);
 	}
 
@@ -206,11 +206,11 @@ class WP_IUM_Admin {
 		$current   = $this->sanitize_master_size( get_option( 'wp_ium_master_size', '0' ) );
 		$custom_px = $this->sanitize_master_custom_px( get_option( 'wp_ium_master_custom_px', 3840 ) );
 		$options   = array(
-			'0'      => __( 'Keep Original Intact (Default)', 'wp-image-upload-manager' ),
-			'3840'   => __( '3840px (4K Ultra HD) — Recommended', 'wp-image-upload-manager' ),
-			'2560'   => __( '2560px (Quad HD)', 'wp-image-upload-manager' ),
-			'1920'   => __( '1920px (Full HD)', 'wp-image-upload-manager' ),
-			'custom' => __( 'Custom Dimensions (px)', 'wp-image-upload-manager' ),
+			'0'      => __( 'Keep Original Intact (Default)', 'image-upload-manager' ),
+			'3840'   => __( '3840px (4K Ultra HD) — Recommended', 'image-upload-manager' ),
+			'2560'   => __( '2560px (Quad HD)', 'image-upload-manager' ),
+			'1920'   => __( '1920px (Full HD)', 'image-upload-manager' ),
+			'custom' => __( 'Custom Dimensions (px)', 'image-upload-manager' ),
 		);
 
 		$this->render_select_with_custom(
@@ -220,8 +220,8 @@ class WP_IUM_Admin {
 			$current,
 			$custom_px,
 			$options,
-			__( 'Custom Max Original Image Size in pixels', 'wp-image-upload-manager' ),
-			__( 'Photos larger than this width or height are automatically downscaled on upload to save server disk space.', 'wp-image-upload-manager' )
+			__( 'Custom Max Original Image Size in pixels', 'image-upload-manager' ),
+			__( 'Photos larger than this width or height are automatically downscaled on upload to save server disk space.', 'image-upload-manager' )
 		);
 	}
 
@@ -234,11 +234,11 @@ class WP_IUM_Admin {
 		$current   = $this->sanitize_threshold_size( get_option( 'wp_ium_threshold_size', '2560' ) );
 		$custom_px = $this->sanitize_threshold_custom_px( get_option( 'wp_ium_threshold_custom_px', 2560 ) );
 		$options   = array(
-			'2560'   => __( '2560px (Quad HD) — WordPress Default', 'wp-image-upload-manager' ),
-			'3840'   => __( '3840px (4K Ultra HD)', 'wp-image-upload-manager' ),
-			'1920'   => __( '1920px (Full HD)', 'wp-image-upload-manager' ),
-			'false'  => __( 'Disabled (No scaled copy)', 'wp-image-upload-manager' ),
-			'custom' => __( 'Custom Dimensions (px)', 'wp-image-upload-manager' ),
+			'2560'   => __( '2560px (Quad HD) — WordPress Default', 'image-upload-manager' ),
+			'3840'   => __( '3840px (4K Ultra HD)', 'image-upload-manager' ),
+			'1920'   => __( '1920px (Full HD)', 'image-upload-manager' ),
+			'false'  => __( 'Disabled (No scaled copy)', 'image-upload-manager' ),
+			'custom' => __( 'Custom Dimensions (px)', 'image-upload-manager' ),
 		);
 
 		$this->render_select_with_custom(
@@ -248,13 +248,13 @@ class WP_IUM_Admin {
 			$current,
 			$custom_px,
 			$options,
-			__( 'Custom Web Display Limit in pixels', 'wp-image-upload-manager' ),
-			__( 'Sets the maximum width or height for the scaled copy WordPress creates for your Media Library and web pages.', 'wp-image-upload-manager' )
+			__( 'Custom Web Display Limit in pixels', 'image-upload-manager' ),
+			__( 'Sets the maximum width or height for the scaled copy WordPress creates for your Media Library and web pages.', 'image-upload-manager' )
 		);
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Note: If Max Original Image Size is smaller than or equal to Web Display Limit, WordPress skips creating a separate scaled copy.', 'wp-image-upload-manager' )
+			esc_html__( 'Note: If Max Original Image Size is smaller than or equal to Web Display Limit, WordPress skips creating a separate scaled copy.', 'image-upload-manager' )
 		);
 	}
 
@@ -298,7 +298,7 @@ class WP_IUM_Admin {
 				class="small-text"
 				<?php echo ( 'custom' !== $current ) ? 'readonly="readonly"' : ''; ?>
 			/>
-			<span><?php echo esc_html_x( 'px', 'pixels unit', 'wp-image-upload-manager' ); ?></span>
+			<span><?php echo esc_html_x( 'px', 'pixels unit', 'image-upload-manager' ); ?></span>
 		</span>
 
 		<p class="description"><?php echo esc_html( $description ); ?></p>
